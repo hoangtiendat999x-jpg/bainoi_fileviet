@@ -3,12 +3,12 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>VSTEP Speaking - Luyện Viết Bài 1</title>
+    <title>VSTEP Speaking - Luyện Viết Bài 1 (Nâng Cấp Câu)</title>
 
     <!-- Meta tags for link previews -->
-    <meta property="og:title" content="VSTEP Speaking - Luyện Viết Bài 1">
+    <meta property="og:title" content="VSTEP Speaking - Luyện Viết Bài 1 (Nâng Cấp Câu)">
     <meta property="og:type" content="website">
-    <meta name="twitter:title" content="VSTEP Speaking - Luyện Viết Bài 1">
+    <meta name="twitter:title" content="VSTEP Speaking - Luyện Viết Bài 1 (Nâng Cấp Câu)">
     <meta name="twitter:card" content="summary">
 
     <!-- Google Fonts: Inter -->
@@ -58,6 +58,7 @@
                     },
                     boxShadow: {
                         'btn-primary': '0 4px 14px rgba(234, 88, 12, 0.28)',
+                        'btn-indigo': '0 4px 14px rgba(79, 70, 229, 0.25)',
                         'card': '0 8px 24px rgba(23, 28, 41, 0.06)',
                         'tab-active': '0 4px 12px rgba(234, 88, 12, 0.28)',
                     }
@@ -257,6 +258,18 @@
             -webkit-box-decoration-break: clone;
         }
 
+        /* Highlight cụm từ được nâng cấp trong tab Nâng cấp câu */
+        .upgrade-highlight {
+            background-color: #e0e7ff;
+            color: #3730a3;
+            font-weight: 700;
+            padding: 1px 6px;
+            border-radius: 6px;
+            border-bottom: 2px solid #818cf8;
+            box-decoration-break: clone;
+            -webkit-box-decoration-break: clone;
+        }
+
         /* Thẻ chọn từng lỗi bên dưới bài chữa */
         .error-pill {
             display: inline-flex;
@@ -388,7 +401,7 @@
         </h1>
 
         <div id="header-badge" class="hidden sm:flex items-center gap-2 border border-white/40 bg-white/10 text-white font-semibold py-1.5 px-4 rounded-full text-[13px] tracking-wide">
-            BÀI VIẾT · 1 BÀI
+            BÀI VIẾT · NÂNG CẤP CÂU
         </div>
     </header>
 
@@ -396,7 +409,7 @@
     <main class="flex-1 flex flex-col md:flex-row md:overflow-hidden relative">
 
         <!-- Cột trái: Đề bài 1, Ghi chú & Audio đọc đề -->
-        <section id="left-pane" class="w-full md:w-[48%] bg-tc-bg p-4 sm:p-6 flex flex-col md:h-full md:overflow-y-auto no-scrollbar transition-all duration-300 ease-out">
+        <section id="left-pane" class="w-full md:w-[46%] bg-tc-bg p-4 sm:p-6 flex flex-col md:h-full md:overflow-y-auto no-scrollbar transition-all duration-300 ease-out">
 
             <!-- Thẻ nội dung đề bài -->
             <div class="bg-tc-surface rounded-[16px] p-5 sm:p-7 border border-tc-borderSoft shadow-card flex-1 flex flex-col">
@@ -462,7 +475,7 @@ Which option do you think is the best? Why?</p>
             </div>
         </div>
 
-        <!-- Cột phải: Trình soạn thảo Bài viết & Hệ thống AI Sửa lỗi -->
+        <!-- Cột phải: Trình soạn thảo Bài viết, AI Sửa lỗi & Chế độ Nâng cấp câu -->
         <section id="right-pane" class="flex-1 bg-tc-bg p-4 sm:p-6 flex flex-col md:h-full md:overflow-y-auto no-scrollbar">
 
             <div id="writing-mode-panel" class="bg-tc-surface rounded-[18px] border border-tc-borderSoft shadow-card p-5 sm:p-6 flex flex-col flex-1 relative">
@@ -474,16 +487,21 @@ Which option do you think is the best? Why?</p>
                         BÀI VIẾT CỦA BẠN
                     </h2>
                     <p id="writing-panel-subtitle" class="text-[13.5px] text-tc-textSecondary mt-1 leading-relaxed">
-                        Hãy viết một bài nói hoàn chỉnh bằng tiếng Anh. Sau khi nộp bài, hệ thống sẽ giúp bạn sửa lỗi để chuẩn bị cho phần luyện nói.
+                        Hãy viết một bài nói hoàn chỉnh bằng tiếng Anh. Sau khi nộp bài, hệ thống sẽ giúp bạn sửa lỗi và đề xuất nâng cấp câu tự nhiên hơn.
                     </p>
 
-                    <!-- 2 nút chuyển đổi chế độ xem kết quả (chỉ hiện sau khi sửa bài thành công) -->
+                    <!-- 3 nút chuyển đổi chế độ xem kết quả (chỉ hiện sau khi sửa bài thành công) -->
                     <div id="correction-view-tabs" class="hidden flex-wrap items-center gap-2.5 mt-4">
-                        <button id="btn-view-diff" type="button" onclick="setCorrectionView('diff')" class="px-5 py-2.5 rounded-xl text-[14.5px] font-bold bg-tc-primary text-white shadow-btn-primary transition-all">
+                        <button id="btn-view-diff" type="button" onclick="setCorrectionView('diff')" class="px-4 sm:px-5 py-2.5 rounded-xl text-[14px] sm:text-[14.5px] font-bold bg-tc-primary text-white shadow-btn-primary transition-all">
                             Xem bài chữa
                         </button>
-                        <button id="btn-view-clean" type="button" onclick="setCorrectionView('clean')" class="px-5 py-2.5 rounded-xl text-[14.5px] font-bold bg-tc-surfaceMuted text-tc-textBody hover:text-tc-primaryDark hover:bg-tc-orangePale transition-all">
+                        <button id="btn-view-clean" type="button" onclick="setCorrectionView('clean')" class="px-4 sm:px-5 py-2.5 rounded-xl text-[14px] sm:text-[14.5px] font-bold bg-tc-surfaceMuted text-tc-textBody hover:text-tc-primaryDark hover:bg-tc-orangePale transition-all">
                             Bài hoàn chỉnh
+                        </button>
+                        <button id="btn-view-upgrade" type="button" onclick="setCorrectionView('upgrade')" class="inline-flex items-center gap-1.5 px-4 sm:px-5 py-2.5 rounded-xl text-[14px] sm:text-[14.5px] font-bold bg-indigo-50 text-indigo-700 border border-indigo-200 hover:bg-indigo-100 transition-all">
+                            <i class="ph-fill ph-sparkle text-[16px]"></i>
+                            <span>Nâng cấp câu</span>
+                            <span id="upgrade-tab-count" class="hidden ml-0.5 px-2 py-0.5 rounded-full text-[11.5px] font-bold bg-indigo-600 text-white leading-none">0</span>
                         </button>
                     </div>
                 </div>
@@ -551,9 +569,9 @@ Which option do you think is the best? Why?</p>
                 <!-- TRẠNG THÁI ĐANG XỬ LÝ AI -->
                 <div id="ai-loading-box" class="hidden flex-1 flex-col items-center justify-center border border-tc-orangeBorder bg-tc-orangePale/50 rounded-2xl p-8 text-center animate-fade-in">
                     <div class="spinner-orange mb-4 !w-10 !h-10 !border-4"></div>
-                    <h3 id="ai-loading-title" class="text-[17px] font-bold text-tc-primaryDark mb-1.5">Hệ thống đang kiểm tra và sửa lỗi bài viết của bạn...</h3>
+                    <h3 id="ai-loading-title" class="text-[17px] font-bold text-tc-primaryDark mb-1.5">Hệ thống đang kiểm tra, sửa lỗi và tạo gợi ý nâng cấp câu...</h3>
                     <p id="ai-loading-desc" class="text-[13.5px] text-tc-textSecondary max-w-md">
-                        Hai chuyên gia AI (Ngữ pháp & Từ vựng/Soát chéo) đang chạy song song để rà soát từng câu nhanh chóng và không bỏ sót lỗi.
+                        Ba chuyên gia AI (Ngữ pháp, Từ vựng/Soát chéo & Nâng cấp câu nói) đang chạy song song để vừa sửa lỗi sát vừa gợi ý diễn đạt hay hơn.
                     </p>
                 </div>
 
@@ -717,7 +735,48 @@ Which option do you think is the best? Why?</p>
                     <!-- Khung nội dung Bài hoàn chỉnh -->
                     <div id="correction-clean-content" class="hidden editor-selectable flex-1 p-5 sm:p-6 rounded-2xl border border-tc-border bg-white text-[16px] sm:text-[16.5px] leading-[1.95] text-tc-textPrimary overflow-y-auto whitespace-pre-line min-h-[260px]"></div>
 
-                    <!-- PHẦN NHẤN VÀO TỪNG MỤC ĐỂ XEM GIẢI THÍCH (Tách 2 nhóm rõ ràng) -->
+                    <!-- KHUNG NỘI DUNG CHẾ ĐỘ NÂNG CẤP CÂU (CHỌN LỌC 1–2 CÂU ĐÁNG NÂNG NHẤT, +1.0 ĐIỂM VSTEP) -->
+                    <div id="correction-upgrade-content" class="hidden flex-1 flex-col gap-4 pt-3 border-t border-tc-borderSoft animate-fade-in">
+                        <!-- Thẻ tổng quan mức độ nâng cấp -->
+                        <div id="upgrade-summary-banner" class="rounded-2xl border border-indigo-200 bg-gradient-to-br from-indigo-50/90 via-white to-blue-50/70 p-4 sm:p-5 flex flex-col gap-3">
+                            <div class="flex flex-wrap items-center justify-between gap-2.5">
+                                <div class="flex items-center gap-2">
+                                    <span class="w-8 h-8 rounded-xl bg-indigo-600 text-white inline-flex items-center justify-center shadow-sm">
+                                        <i class="ph-fill ph-sparkle text-[18px]"></i>
+                                    </span>
+                                    <div>
+                                        <h3 class="text-[15.5px] font-bold text-indigo-950">Gợi ý nâng cấp 1–2 câu tiêu biểu nhất</h3>
+                                        <p class="text-[12px] text-indigo-700/80">Chỉ chọn câu lặp từ hoặc diễn đạt đơn điệu · Không viết lại toàn bài · Không xét phát âm/ngữ điệu</p>
+                                    </div>
+                                </div>
+                                <div id="upgrade-band-pill" class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white border border-indigo-200 shadow-sm text-[13px] font-bold text-indigo-900">
+                                    <span class="text-slate-600 font-semibold">VSTEP:</span>
+                                    <span id="upgrade-current-band" class="px-2 py-0.5 rounded-md bg-slate-100 text-slate-800">~5.5/10</span>
+                                    <i class="ph-bold ph-arrow-right text-indigo-500"></i>
+                                    <span id="upgrade-target-band" class="px-2 py-0.5 rounded-md bg-indigo-600 text-white">~6.5/10</span>
+                                </div>
+                            </div>
+                            <div id="upgrade-level-diagnosis-box" class="hidden rounded-xl bg-indigo-100/60 border border-indigo-200/80 px-3.5 py-2.5 text-[13.5px] text-indigo-950 leading-relaxed">
+                                <span class="font-bold text-indigo-800">Đánh giá mức hiện tại: </span>
+                                <span id="upgrade-level-diagnosis"></span>
+                            </div>
+                            <p id="upgrade-overall-feedback" class="text-[13.5px] text-tc-textBody leading-relaxed bg-white/80 rounded-xl px-3.5 py-2.5 border border-indigo-100"></p>
+                        </div>
+
+                        <!-- Danh sách 1–2 câu được chọn lọc để nâng cấp -->
+                        <div id="upgrade-cards-list" class="flex flex-col gap-3.5"></div>
+
+                        <!-- Trạng thái trống nếu chưa có đề xuất nâng cấp -->
+                        <div id="upgrade-empty-box" class="hidden rounded-2xl border border-indigo-100 bg-indigo-50/40 p-6 text-center">
+                            <i class="ph-fill ph-medal text-3xl text-indigo-500 mb-2"></i>
+                            <h4 class="text-[15px] font-bold text-indigo-950 mb-1">Chưa có câu nào cần nâng cấp thêm</h4>
+                            <p id="upgrade-empty-desc" class="text-[13.5px] text-tc-textSecondary max-w-md mx-auto">
+                                Các câu trong bài viết của bạn đã diễn đạt khá tự nhiên hoặc dữ liệu nâng cấp chưa được tạo cho bài này.
+                            </p>
+                        </div>
+                    </div>
+
+                    <!-- PHẦN NHẤN VÀO TỪNG MỤC ĐỂ XEM GIẢI THÍCH (Tách 3 nhóm rõ ràng) -->
                     <div id="correction-explorer-section" class="pt-1 flex flex-col gap-3.5 animate-fade-in">
                         <div>
                             <h3 class="text-[15.5px] font-bold text-tc-textPrimary">Nhấn vào từng mục để xem giải thích</h3>
@@ -807,7 +866,7 @@ Which option do you think is the best? Why?</p>
                             <span id="writing-completed-badge-text">ĐÃ SỬA BÀI THÀNH CÔNG</span>
                         </div>
                         <p id="writing-completed-desc" class="text-[12.5px] text-tc-textSecondary mt-1.5">
-                            Bài viết này đã được sửa. Bạn có thể sao chép hoặc mở file Bài nói để luyện tập.
+                            Bài viết này đã được sửa và nâng cấp câu. Bạn có thể chuyển tab để xem chi tiết.
                         </p>
                     </div>
                 </div>
@@ -859,7 +918,7 @@ Which option do you think is the best? Why?</p>
                 <button type="button" onclick="toggleModal('confirmWritingModal')" class="text-tc-textSecondary hover:text-tc-textPrimary"><i class="ph ph-x text-xl"></i></button>
             </div>
             <div id="confirmWritingMessage" class="p-6 text-tc-textBody text-[14.5px] leading-relaxed">
-                Bạn chỉ có một lần nộp bài duy nhất. Bài viết của bạn sẽ được AI sửa lỗi, khóa chỉnh sửa và gửi kết quả về email cho giáo viên. Bạn có chắc chắn muốn nộp bài không?
+                Bạn chỉ có một lần nộp bài duy nhất. Bài viết của bạn sẽ được AI sửa lỗi, đề xuất nâng cấp câu, khóa chỉnh sửa và gửi kết quả về email cho giáo viên. Bạn có chắc chắn muốn nộp bài không?
             </div>
             <div class="p-4 border-t border-tc-borderSoft flex flex-wrap justify-end gap-2.5">
                 <button type="button" onclick="toggleModal('confirmWritingModal')" class="interactive-orange px-4 py-2.5 rounded-xl bg-tc-surface border border-tc-border text-tc-textBody text-[14px] font-semibold hover:bg-tc-orangePale transition-all">
@@ -968,7 +1027,7 @@ Which option do you think is the best? Why?</p>
         // =====================================================================
         // CẤU HÌNH ENDPOINT AI SỬA BÀI
         // - Để trống "" khi chạy trong môi trường Canvas để dùng Gemini API tự động
-        // - Dán Web App URL từ Code.gs khi triển khai ra ngoài hosting / GitHub Pages
+        // - Dán Web App URL từ Code.gs / Cloudflare Worker khi triển khai ra ngoài
         // =====================================================================
         const AI_CORRECTION_API_URL = "https://yellow-fire-faa8.hoangtiendat999x.workers.dev/";
         // =====================================================================
@@ -1010,12 +1069,30 @@ Which option do you think is the best? Why?</p>
             }, 4500);
         }
 
+        function copyTextFallback(text, successMsg = 'Đã sao chép vào bộ nhớ tạm!') {
+            if (!text) return;
+            const tempArea = document.createElement('textarea');
+            tempArea.value = text;
+            tempArea.style.position = 'fixed';
+            tempArea.style.left = '-9999px';
+            document.body.appendChild(tempArea);
+            tempArea.select();
+            try {
+                document.execCommand('copy');
+                showToast(successMsg, 'success');
+            } catch (e) {
+                showToast('Không thể sao chép tự động. Bạn có thể bôi đen và nhấn Ctrl+C.', 'warning');
+            } finally {
+                document.body.removeChild(tempArea);
+            }
+        }
+
         function handleExitClick() {
             if (isReviewMode) {
                 showToast('Bạn đang ở chế độ xem lại bài nộp của học viên.', 'info');
                 return;
             }
-            showToast('Bài viết và kết quả sửa lỗi của bạn đã được tự động lưu trên trình duyệt.', 'info');
+            showToast('Bài viết và kết quả sửa lỗi/nâng cấp của bạn đã được tự động lưu trên trình duyệt.', 'info');
         }
 
         // ================== KÉO THẢ CHIA CỘT ==================
@@ -1046,15 +1123,15 @@ Which option do you think is the best? Why?</p>
             }
         });
 
-        // ================== CƠ SỞ DỮ LIỆU INDEXEDDB (RIÊNG CHO BẢN BÀI 1) ==================
-        const DB_NAME = 'VstepSpeakingBai1DB';
+        // ================== CƠ SỞ DỮ LIỆU INDEXEDDB (RIÊNG CHO BẢN BÀI 1 V3) ==================
+        const DB_NAME = 'VstepSpeakingBai1V3DB';
         const DB_VERSION = 1;
         const WRITING_STORE_NAME = 'writings';
-        const WRITING_LS_KEY = 'vstep_speaking_bai1_writings_v1';
-        const NOTES_LS_KEY = 'vstep_speaking_bai1_notes_v1';
-        const BATCH_SUBMITTED_LS_KEY = 'vstep_speaking_bai1_submitted_v1';
-        const EMAIL_SENT_LS_KEY = 'vstep_speaking_bai1_email_sent_v1';
-        const STUDENT_NAME_LS_KEY = 'vstep_speaking_bai1_student_name_v1';
+        const WRITING_LS_KEY = 'vstep_speaking_bai1_v3_writings';
+        const NOTES_LS_KEY = 'vstep_speaking_bai1_v3_notes';
+        const BATCH_SUBMITTED_LS_KEY = 'vstep_speaking_bai1_v3_submitted';
+        const EMAIL_SENT_LS_KEY = 'vstep_speaking_bai1_v3_email_sent';
+        const STUDENT_NAME_LS_KEY = 'vstep_speaking_bai1_v3_student_name';
         let db;
 
         function formatSaveTime(date = new Date()) {
@@ -1119,7 +1196,6 @@ Which option do you think is the best? Why?</p>
                 console.warn('localStorage notes write warning:', e);
             }
 
-            // Đồng bộ ghi chú vào bản ghi bài viết trong IndexedDB để sao lưu 2 lớp
             const wState = getWritingState(qNum);
             wState.note = noteText;
             wState.updatedAt = Date.now();
@@ -1176,7 +1252,7 @@ Which option do you think is the best? Why?</p>
             });
         }
 
-        // ================== DỮ LIỆU ĐỀ SPEAKING PART 2 (CHỈ BÀI 1) ==================
+        // ================== DỮ LIỆU ĐỀ SPEAKING PART 2 (BÀI 1) ==================
         const questionsData = {
             '1': {
                 label: 'Bài 1: Solution Discussion',
@@ -1286,6 +1362,7 @@ Which option do you think is the best? Why?</p>
                     correctedErrorsOnlyText: '',
                     corrections: [],
                     sentenceReviews: [],
+                    sentenceUpgrades: null,
                     verificationMeta: null,
                     wordCount: 0,
                     submitted: false,
@@ -1618,7 +1695,7 @@ Which option do you think is the best? Why?</p>
 
             if (isBatchSubmitting) {
                 if (subtitleEl) {
-                    subtitleEl.textContent = 'Hệ thống AI đang chấm song song 2 lớp để tăng tốc và kiểm tra trọn vẹn bài viết...';
+                    subtitleEl.textContent = 'Hệ thống AI đang chấm song song 3 lớp (Sửa lỗi + Soát chéo + Nâng cấp câu)...';
                 }
                 editorWrapper.classList.add('hidden');
                 emptySubmittedBox.classList.add('hidden');
@@ -1630,7 +1707,7 @@ Which option do you think is the best? Why?</p>
                 loadingBox.classList.remove('hidden');
                 loadingBox.classList.add('flex');
                 if (loadingTitle) {
-                    loadingTitle.textContent = batchProgressText || 'Đang chạy song song 2 lớp kiểm tra bài viết...';
+                    loadingTitle.textContent = batchProgressText || 'Đang chạy song song 3 lớp AI kiểm tra & nâng cấp bài viết...';
                 }
 
                 completedArea.classList.add('hidden');
@@ -1655,18 +1732,18 @@ Which option do you think is the best? Why?</p>
                 completedArea.classList.remove('hidden');
                 completedArea.classList.add('flex');
                 if (completedBadgeText) {
-                    completedBadgeText.textContent = isReviewMode ? 'BÀI NỘP CỦA HỌC VIÊN' : 'ĐÃ SỬA BÀI THÀNH CÔNG';
+                    completedBadgeText.textContent = isReviewMode ? 'BÀI NỘP CỦA HỌC VIÊN' : 'ĐÃ SỬA & NÂNG CẤP THÀNH CÔNG';
                 }
                 if (completedDesc) {
                     completedDesc.textContent = isReviewMode
-                        ? 'Giáo viên có thể bôi đen trực tiếp trên bài để gạch & viết đáp án đúng, hoặc bấm vào lỗi có sẵn để chỉnh sửa.'
-                        : 'Bài viết này đã được sửa. Bạn có thể sao chép hoặc mở file Bài nói để luyện tập.';
+                        ? 'Giáo viên có thể bôi đen trực tiếp trên bài để gạch & viết đáp án đúng, hoặc xem tab Nâng cấp câu.'
+                        : 'Bài viết đã được sửa lỗi và gợi ý nâng cấp câu. Hãy chuyển tab để đối chiếu và luyện nói.';
                 }
 
                 updateWordCountDisplay(wState.wordCount || countWords(wState.originalText));
                 autosaveHint.textContent = isReviewMode
                     ? 'Chế độ chấm bài của giáo viên · Chỉnh sửa tự động lưu cục bộ'
-                    : 'Bài viết đã được nộp và sửa lỗi xong';
+                    : 'Bài viết đã được nộp, sửa lỗi và nâng cấp câu xong';
 
                 renderCorrectionResult(qNum);
             } else if (hasBatchSubmitted) {
@@ -1696,7 +1773,7 @@ Which option do you think is the best? Why?</p>
                     : 'Đã hoàn tất nộp bài · Không có nội dung';
             } else {
                 if (subtitleEl) {
-                    subtitleEl.textContent = 'Hãy viết bài nói hoàn chỉnh bằng tiếng Anh. Sau khi viết xong, bấm Nộp bài để AI sửa lỗi và gửi kết quả cho giáo viên.';
+                    subtitleEl.textContent = 'Hãy viết bài nói hoàn chỉnh bằng tiếng Anh. Sau khi viết xong, bấm Nộp bài để AI sửa lỗi, đề xuất nâng cấp câu và gửi cho giáo viên.';
                 }
                 emptySubmittedBox.classList.add('hidden');
                 emptySubmittedBox.classList.remove('flex');
@@ -1722,7 +1799,7 @@ Which option do you think is the best? Why?</p>
             }
         }
 
-        // ================== NỘP BÀI VIẾT & AI SỬA LỖI (2 LỚP SONG SONG SIÊU TỐC) ==================
+        // ================== NỘP BÀI VIẾT & AI SỬA LỖI + NÂNG CẤP CÂU (3 LỚP SONG SONG) ==================
         const AI_LAYER1_GRAMMAR_PROMPT = `You are Auditor 1 (Grammar & Mechanics Specialist) for VSTEP Speaking written scripts.
 Inspect EVERY numbered sentence from S1 to Sn strictly in order. NEVER skip the final sentences or concluding paragraph.
 
@@ -1765,6 +1842,49 @@ RULES:
 - Preserve student's original ideas and level. Do NOT invent fake errors or rewrite whole paragraphs.
 - Output ONLY "checkedIds" (listing EVERY sentence ID S1..Sn you verified) and "corrections".
 - For each item: exact "sentenceId", exact substring "original" from that sentence, "replacement", "contextBefore" (up to 12 chars before, or ""), "contextAfter" (up to 12 chars after, or ""), concise Vietnamese "errorType" & "explanation", and short natural English "example".
+Return valid JSON only.`;
+
+        // PROMPT NÂNG CẤP CÂU (LỚP 3): Bước 1 chẩn đoán đúng mức điểm VSTEP hiện tại (thang 10, bước 0.5) -> Bước 2 chỉ chọn 1–2 câu đáng nâng cấp nhất (lặp từ, đơn điệu...) và nâng nhẹ đúng +1.0 điểm, KHÔNG viết lại toàn bài
+        const AI_LAYER3_UPGRADE_PROMPT = `You are Coach 3 (VSTEP Speaking Level Assessor & Targeted Sentence Upgrade Coach).
+You MUST follow a strict 2-STEP process based ONLY on TEXT-BASED criteria (Vocabulary, Grammar Range & Accuracy, Cohesion & Spoken Flow — DO NOT assess pronunciation, stress, intonation, or speaking speed).
+
+=== STEP 1: DIAGNOSE CURRENT VSTEP LEVEL (10-Point Scale, 0.5 increments) ===
+Carefully assess the student's current text-only VSTEP Speaking score using this rubric:
+- 4.0 - 4.5 (Low B1): Very basic/repetitive words, mostly short simple sentences, frequent grammar/word-choice errors, weak or missing connectors.
+- 5.0 - 5.5 (Mid/High B1): Clear main ideas using everyday vocabulary, mix of simple and basic compound sentences ("and/but/because"), noticeable grammar slips or flat/repetitive phrasing ("very good", "I like", "very nice").
+- 6.0 - 6.5 (Solid B2): Good task coverage, some topic-specific vocabulary and occasional complex sentences, mostly accurate grammar with minor slips, fairly clear transitions.
+- 7.0 - 7.5 (Strong B2): Natural spoken vocabulary with useful collocations, varied sentence structures, few minor errors, smooth logical flow.
+- 8.0+ (C1): Flexible, idiomatic, precise spoken English with natural cohesion.
+
+Output:
+- "currentScore": exact number string in 0.5 increments (e.g., "4.5", "5.0", "5.5", "6.0", "6.5", "7.0", "7.5", "8.0").
+- "targetScore": MUST be EXACTLY currentScore + 1.0 (capped at "9.0"). Examples: "5.0" -> "6.0", "5.5" -> "6.5", "6.0" -> "7.0", "6.5" -> "7.5". NEVER jump +1.5 or +2.0!
+- "levelDiagnosis": 1-2 concise Vietnamese sentences explaining WHY the script is currently at "currentScore"/10 (mentioning Vocabulary, Grammar, Cohesion; explicitly noting pronunciation/intonation are not assessed).
+
+=== STEP 2: SELECT ONLY 1 TO 2 MOST IMPACTFUL SENTENCES TO UPGRADE (+1.0 ONLY) ===
+DO NOT rewrite the whole script! Pick ONLY the 1 or 2 sentences (STRICTLY MAXIMUM 2 sentences) that are the MOST worth upgrading, prioritizing:
+- Repetitive basic words or filler phrasing ("very good", "very nice", "I think", "many people", repeating the same noun/verb/adjective).
+- Flat, choppy, or overly simple sentence patterns that can easily sound much more natural with a small tweak.
+- Weak or repetitive connectors ("and... and...", "because... because...").
+
+Calibrate your 1-2 upgrades STRICTLY to "targetScore" (gentle +1.0 step only):
+- If 4.5 -> 5.5 or 5.0 -> 6.0: Keep it simple, clear, and easy to say aloud. Replace repetitive basic words with natural everyday words and link ideas smoothly with simple spoken connectors ("because", "so", "also", "which is"). NO C1 vocabulary or heavy idioms.
+- If 5.5 -> 6.5 or 6.0 -> 7.0: Add natural everyday collocations ("peaceful atmosphere", "reasonable price", "fresh air"), gentle complex structures ("since...", "which helps...", "not only... but also"), and smoother spoken transitions.
+- If 6.5 -> 7.5 or 7.0 -> 8.0: Refine phrasing for natural spoken fluency and precise collocations without sounding like a formal academic essay.
+
+STRICT RULES:
+1. Return ONLY 1 or 2 items in "upgrades" (NEVER more than 2). Leave all other sentences untouched.
+2. Keep 100% of the student's original ideas, reasons, and examples. NEVER invent new arguments.
+3. Natural SPOKEN English only. AVOID stiff academic words ("moreover", "furthermore", "plethora", "ubiquitous").
+4. For each selected sentence, provide:
+   - "sentenceId": exact ID (e.g., "S2")
+   - "original": the exact original sentence from the student
+   - "upgraded": the gently upgraded sentence (+1.0 level only)
+   - "highlights": array of 1 to 3 exact short phrases copied verbatim from "upgraded" showing the key upgrades
+   - "improvementFocus": concise Vietnamese tag (e.g., "Tránh lặp từ", "Từ vựng tự nhiên hơn", "Nối ý mượt hơn")
+   - "reason": 1-2 concise Vietnamese sentences explaining why this sentence was chosen (e.g., word repetition / flat phrasing) and why the +1.0 upgrade is better and easy to speak.
+5. "overallFeedback": 1-2 concise Vietnamese sentences summarizing the main habit to improve (e.g., avoiding word repetition) to move from currentScore to targetScore.
+
 Return valid JSON only.`;
 
         function splitTextIntoSentences(text) {
@@ -1900,11 +2020,31 @@ Return valid JSON only.`;
                         }
                         return packed;
                     });
+
+                    // Đóng gói dữ liệu Nâng cấp câu (nếu có) để giáo viên xem lại được qua link
+                    // Đóng gói dữ liệu Nâng cấp câu (1–2 câu tiêu biểu) để giáo viên xem lại được qua link
+                    if (st.sentenceUpgrades && typeof st.sentenceUpgrades === 'object') {
+                        const su = st.sentenceUpgrades;
+                        entry.up = {
+                            eb: su.currentScore || su.estimatedBand || '',
+                            tb: su.targetScore || su.targetBand || '',
+                            dg: su.levelDiagnosis || '',
+                            fb: su.overallFeedback || '',
+                            l: (Array.isArray(su.upgrades) ? su.upgrades : []).slice(0, 2).map(u => ({
+                                s: u.sentenceId || '',
+                                o: u.original || '',
+                                u: u.upgraded || '',
+                                h: Array.isArray(u.highlights) ? u.highlights : [],
+                                f: u.improvementFocus || '',
+                                r: u.reason || ''
+                            }))
+                        };
+                    }
                 }
                 items[q] = entry;
             }
             const out = {
-                v: 1,
+                v: 2,
                 sn: studentName || '',
                 q: items
             };
@@ -1916,6 +2056,7 @@ Return valid JSON only.`;
             let submittedCount = 0;
             let totalErrors = 0;
             let totalSuggestions = 0;
+            let totalUpgrades = 0;
 
             for (let i = 1; i <= TOTAL_QUESTIONS; i++) {
                 const q = String(i);
@@ -1927,14 +2068,17 @@ Return valid JSON only.`;
                         if (c.category === 'suggestion') totalSuggestions++;
                         else totalErrors++;
                     });
+                    if (Array.isArray(st.sentenceUpgrades?.upgrades)) {
+                        totalUpgrades += st.sentenceUpgrades.upgrades.length;
+                    }
                 }
             }
-            return `${submittedCount}/${TOTAL_QUESTIONS} bài (${totalErrors} lỗi, ${totalSuggestions} gợi ý)`;
+            return `${submittedCount}/${TOTAL_QUESTIONS} bài (${totalErrors} lỗi, ${totalSuggestions} gợi ý, ${totalUpgrades} nâng cấp câu)`;
         }
 
         async function sendSubmissionToTeacherEmail(studentName) {
             if (!GAS_WEB_APP_URL) {
-                showToast('Đã sửa bài thành công! (Chưa cấu hình GAS_WEB_APP_URL để gửi email).', 'warning');
+                showToast('Đã sửa bài & nâng cấp câu thành công! (Chưa cấu hình GAS_WEB_APP_URL để gửi email).', 'warning');
                 return false;
             }
 
@@ -1967,7 +2111,7 @@ Return valid JSON only.`;
                     try {
                         localStorage.setItem(EMAIL_SENT_LS_KEY, 'true');
                     } catch (e) { /* bỏ qua */ }
-                    showToast('Thành công! Đã chấm sửa bài và gửi kết quả về email cho giáo viên.', 'success');
+                    showToast('Thành công! Đã chấm sửa, nâng cấp câu và gửi kết quả về email cho giáo viên.', 'success');
                     return true;
                 } else {
                     showToast('Đã sửa bài thành công! Có lỗi nội bộ khi gửi email, bạn có thể bấm nút Gửi lại email.', 'error');
@@ -2029,6 +2173,26 @@ Return valid JSON only.`;
 
                         wState.corrections = restoredCorrections;
                         rebuildCorrectedTextsFromCorrections(wState);
+
+                        if (entry.up && typeof entry.up === 'object') {
+                            wState.sentenceUpgrades = {
+                                currentScore: String(entry.up.eb || ''),
+                                targetScore: String(entry.up.tb || ''),
+                                levelDiagnosis: String(entry.up.dg || ''),
+                                overallFeedback: String(entry.up.fb || ''),
+                                upgrades: (Array.isArray(entry.up.l) ? entry.up.l : []).slice(0, 2).map(u => ({
+                                    sentenceId: String(u.s || ''),
+                                    original: String(u.o || ''),
+                                    upgraded: String(u.u || ''),
+                                    highlights: Array.isArray(u.h) ? u.h.map(String) : [],
+                                    improvementFocus: String(u.f || 'Cải thiện diễn đạt'),
+                                    reason: String(u.r || '')
+                                }))
+                            };
+                        } else {
+                            wState.sentenceUpgrades = null;
+                        }
+
                         wState.submitted = true;
                         wState.correctionUsed = true;
                         correctionViewMode[q] = 'diff';
@@ -2061,7 +2225,7 @@ Return valid JSON only.`;
                 isReviewMode = true;
                 hasBatchSubmitted = true;
                 hasEmailSent = true;
-                reviewUrlFingerprint = `vstep_bai1_teacher_edits_${simpleHash(compressedData)}`;
+                reviewUrlFingerprint = `vstep_bai1_v3_teacher_edits_${simpleHash(compressedData)}`;
 
                 let dataToLoad = parsed;
                 let hasLocalTeacherDraft = false;
@@ -2588,16 +2752,7 @@ Return valid JSON only.`;
                 const compressed = LZString.compressToEncodedURIComponent(JSON.stringify(compactState));
                 const baseUrl = window.location.href.split('?')[0];
                 const shareUrl = `${baseUrl}?data=${compressed}`;
-
-                const tempArea = document.createElement('textarea');
-                tempArea.value = shareUrl;
-                tempArea.style.position = 'fixed';
-                tempArea.style.left = '-9999px';
-                document.body.appendChild(tempArea);
-                tempArea.select();
-                document.execCommand('copy');
-                document.body.removeChild(tempArea);
-                showToast('Đã sao chép đường link bài đã chấm! Bạn có thể dán gửi lại cho học viên.', 'success');
+                copyTextFallback(shareUrl, 'Đã sao chép đường link bài đã chấm! Bạn có thể dán gửi lại cho học viên.');
             } catch (e) {
                 console.error('Lỗi tạo link chia sẻ:', e);
                 showToast('Không thể sao chép link tự động.', 'error');
@@ -2661,7 +2816,7 @@ Return valid JSON only.`;
             if (confirmMsgEl) {
                 confirmMsgEl.innerHTML = `
                     <p>Học viên: <strong>${escapeHtml(studentName)}</strong></p>
-                    <p class="mt-2">Sau khi nộp, hệ thống AI sẽ chấm sửa <strong>Bài 1</strong> bằng 2 lớp kiểm tra song song, khóa chỉnh sửa và tự động gửi bài về email cho giáo viên. Bạn có chắc chắn muốn nộp bài không?</p>
+                    <p class="mt-2">Sau khi nộp, hệ thống AI sẽ chấm sửa <strong>Bài 1</strong> bằng 3 lớp kiểm tra song song (Sửa lỗi ngữ pháp, Soát từ vựng & Đề xuất nâng cấp câu), khóa chỉnh sửa và tự động gửi bài về email cho giáo viên. Bạn có chắc chắn muốn nộp bài không?</p>
                 `;
             }
 
@@ -2700,7 +2855,7 @@ Return valid JSON only.`;
                     const originalText = (wState.draftText || '').trim();
                     if (!originalText) continue;
 
-                    batchProgressText = `Đang chấm Bài ${qNum} · Chạy song song 2 lớp (Ngữ pháp + Từ vựng & Soát chéo)...`;
+                    batchProgressText = `Đang chấm Bài ${qNum} · Chạy song song 3 lớp (Ngữ pháp + Từ vựng + Nâng cấp câu)...`;
                     renderWritingPanelForQuestion(activeQNum);
 
                     const requestId = wState.requestId || `req_q${qNum}_${Date.now()}_${Math.random().toString(36).slice(2, 8)}`;
@@ -2726,6 +2881,7 @@ Return valid JSON only.`;
                         wState.correctedErrorsOnlyText = validated.correctedErrorsOnlyText;
                         wState.corrections = validated.corrections;
                         wState.sentenceReviews = validated.sentenceReviews;
+                        wState.sentenceUpgrades = validated.sentenceUpgrades || null;
                         wState.verificationMeta = validated.verificationMeta;
                         wState.submitted = true;
                         wState.correctionUsed = true;
@@ -2786,7 +2942,7 @@ Return valid JSON only.`;
             }
         }
 
-        async function callGeminiStructuredJSON({ systemPrompt, userQuery, responseSchema }) {
+        async function callGeminiStructuredJSON({ systemPrompt, userQuery, responseSchema, temperature = 0.1 }) {
             const apiKey = "";
             const apiUrl = `https://generativelanguage.googleapis.com/v1beta/models/gemini-3-flash-preview:generateContent?key=${apiKey}`;
 
@@ -2796,7 +2952,7 @@ Return valid JSON only.`;
                     parts: [{ text: systemPrompt }]
                 },
                 generationConfig: {
-                    temperature: 0.1,
+                    temperature: temperature,
                     maxOutputTokens: 4096,
                     responseMimeType: "application/json",
                     responseSchema: responseSchema
@@ -2811,12 +2967,12 @@ Return valid JSON only.`;
                     body: JSON.stringify(payload)
                 });
             } catch (networkErr) {
-                throw new Error('Chức năng sửa bài AI chưa kết nối được với máy chủ. Nếu bạn đang mở file ngoài môi trường Canvas, hãy triển khai Code.gs và điền AI_CORRECTION_API_URL.');
+                throw new Error('Chức năng sửa bài AI chưa kết nối được với máy chủ. Nếu bạn đang mở file ngoài môi trường Canvas, hãy triển khai Code.gs/Worker và điền AI_CORRECTION_API_URL.');
             }
 
             if (!response.ok) {
                 if (response.status === 401 || response.status === 403) {
-                    throw new Error('Chức năng sửa bài AI chưa được cấu hình API Key ở backend. Vui lòng triển khai Code.gs và thiết lập GEMINI_API_KEY trong Script Properties.');
+                    throw new Error('Chức năng sửa bài AI chưa được cấu hình API Key ở backend. Vui lòng thiết lập GEMINI_API_KEY ở backend.');
                 }
                 throw new Error(`Hệ thống AI gặp sự cố (Mã ${response.status}). Lượt sửa của bạn chưa bị trừ, hãy thử lại.`);
             }
@@ -2842,8 +2998,7 @@ Return valid JSON only.`;
             }
         }
 
-        // Schema siêu gọn: bỏ lặp lại originalText, correctedText, sentenceReviews và startOffset/endOffset
-        // vì JavaScript tự định vị chính xác từ contextBefore/contextAfter và tự dựng lại văn bản hoàn chỉnh (<2ms).
+        // Schema Lớp 1 & Lớp 2 (Sửa lỗi)
         const SLIM_CORRECTION_ITEM_SCHEMA = {
             type: "OBJECT",
             properties: {
@@ -2875,6 +3030,36 @@ Return valid JSON only.`;
             required: ["checkedIds", "corrections"]
         };
 
+        // Schema Lớp 3 (Chẩn đoán mức điểm VSTEP hiện tại & Chọn lọc 1–2 câu đáng nâng cấp nhất +1.0 điểm)
+        const SENTENCE_UPGRADE_RESPONSE_SCHEMA = {
+            type: "OBJECT",
+            properties: {
+                currentScore: { type: "STRING" },
+                targetScore: { type: "STRING" },
+                levelDiagnosis: { type: "STRING" },
+                overallFeedback: { type: "STRING" },
+                upgrades: {
+                    type: "ARRAY",
+                    items: {
+                        type: "OBJECT",
+                        properties: {
+                            sentenceId: { type: "STRING" },
+                            original: { type: "STRING" },
+                            upgraded: { type: "STRING" },
+                            highlights: {
+                                type: "ARRAY",
+                                items: { type: "STRING" }
+                            },
+                            improvementFocus: { type: "STRING" },
+                            reason: { type: "STRING" }
+                        },
+                        required: ["sentenceId", "original", "upgraded", "highlights", "improvementFocus", "reason"]
+                    }
+                }
+            },
+            required: ["currentScore", "targetScore", "levelDiagnosis", "overallFeedback", "upgrades"]
+        };
+
         function getMissingIdsFromCheckedList(sentences, checkedIds) {
             const checkedSet = new Set();
             if (Array.isArray(checkedIds)) {
@@ -2897,7 +3082,8 @@ Return valid JSON only.`;
             const raw = await callGeminiStructuredJSON({
                 systemPrompt,
                 userQuery,
-                responseSchema: SLIM_AUDIT_RESPONSE_SCHEMA
+                responseSchema: SLIM_AUDIT_RESPONSE_SCHEMA,
+                temperature: 0.1
             });
 
             const combinedCorrections = Array.isArray(raw?.corrections) ? [...raw.corrections] : [];
@@ -2907,7 +3093,6 @@ Return valid JSON only.`;
                     .filter(Boolean)
             );
 
-            // Nếu AI bỏ sót bất kỳ câu nào, chỉ gửi bổ sung đúng các câu bị sót (rất nhanh)
             const missingIds = getMissingIdsFromCheckedList(sentences, raw?.checkedIds);
             if (missingIds.length > 0) {
                 if (typeof onLayerRetry === 'function') onLayerRetry(layerName, missingIds);
@@ -2917,7 +3102,8 @@ Return valid JSON only.`;
                 const retryRaw = await callGeminiStructuredJSON({
                     systemPrompt,
                     userQuery: targetedQuery,
-                    responseSchema: SLIM_AUDIT_RESPONSE_SCHEMA
+                    responseSchema: SLIM_AUDIT_RESPONSE_SCHEMA,
+                    temperature: 0.1
                 });
 
                 if (Array.isArray(retryRaw?.corrections)) {
@@ -2937,6 +3123,64 @@ Return valid JSON only.`;
             };
         }
 
+        async function runSentenceUpgradeLayer({ prompt, sentences }) {
+            const numberedSentencesText = formatSentencesForPrompt(sentences);
+            const userQuery = `VSTEP Speaking Prompt:\n${prompt}\n\nStudent Written Speaking Script (${sentences.length} sentences):\n${numberedSentencesText}\n\nStep 1: Accurately diagnose the student's current text-only VSTEP score (10-point scale, 0.5 increments; NO pronunciation/intonation).\nStep 2: Set targetScore = currentScore + 1.0 (e.g., 5.0 -> 6.0, 5.5 -> 6.5, 6.0 -> 7.0). Pick ONLY the 1 or 2 sentences MOST worth upgrading (e.g., repetitive words, flat phrasing) and upgrade them gently to targetScore. Do NOT rewrite the whole essay. Return valid JSON only.`;
+
+            return await callGeminiStructuredJSON({
+                systemPrompt: AI_LAYER3_UPGRADE_PROMPT,
+                userQuery,
+                responseSchema: SENTENCE_UPGRADE_RESPONSE_SCHEMA,
+                temperature: 0.25
+            });
+        }
+
+        function formatVstepHalfScore(rawVal, fallbackNum = 5.5) {
+            const parsed = parseFloat(String(rawVal || '').replace(/[^\d.]/g, ''));
+            const base = Number.isFinite(parsed) ? parsed : fallbackNum;
+            const clamped = Math.max(3.0, Math.min(9.0, base));
+            const roundedHalf = Math.round(clamped * 2) / 2;
+            return roundedHalf.toFixed(1);
+        }
+
+        function normalizeUpgradeResult(rawUpgrade, sentences) {
+            if (!rawUpgrade || typeof rawUpgrade !== 'object') return null;
+
+            const currentNumStr = formatVstepHalfScore(rawUpgrade.currentScore || rawUpgrade.estimatedBand, 5.5);
+            const currentNum = parseFloat(currentNumStr);
+            const enforcedTargetStr = Math.min(9.0, currentNum + 1.0).toFixed(1);
+
+            const sentenceMap = new Map(sentences.map(s => [s.sentenceId.toUpperCase(), s.text]));
+            const rawList = Array.isArray(rawUpgrade.upgrades) ? rawUpgrade.upgrades : [];
+            const cleanedUpgrades = rawList
+                .filter(u => u && typeof u === 'object' && String(u.upgraded || '').trim())
+                .map(u => {
+                    const sId = String(u.sentenceId || '').trim().toUpperCase();
+                    const orig = String(u.original || '').trim() || sentenceMap.get(sId) || '';
+                    const upg = String(u.upgraded || '').trim();
+                    return {
+                        sentenceId: sId || 'Câu',
+                        original: orig,
+                        upgraded: upg,
+                        highlights: Array.isArray(u.highlights)
+                            ? u.highlights.map(h => String(h || '').trim()).filter(Boolean)
+                            : [],
+                        improvementFocus: String(u.improvementFocus || 'Cải thiện diễn đạt').trim(),
+                        reason: String(u.reason || '').trim()
+                    };
+                })
+                .filter(u => u.original.toLowerCase() !== u.upgraded.toLowerCase())
+                .slice(0, 2); // Khóa cứng tối đa 2 câu tiêu biểu nhất
+
+            return {
+                currentScore: currentNumStr,
+                targetScore: enforcedTargetStr,
+                levelDiagnosis: String(rawUpgrade.levelDiagnosis || '').trim(),
+                overallFeedback: String(rawUpgrade.overallFeedback || '').trim(),
+                upgrades: cleanedUpgrades
+            };
+        }
+
         async function requestAICorrection({ questionId, requestId, prompt, studentText, onProgress }) {
             const startedAt = performance.now();
             const sentences = splitTextIntoSentences(studentText);
@@ -2945,14 +3189,15 @@ Return valid JSON only.`;
             }
 
             if (AI_CORRECTION_API_URL && AI_CORRECTION_API_URL.trim() !== '') {
-                if (typeof onProgress === 'function') onProgress('Đang chấm sửa 2 lớp song song qua máy chủ...');
+                if (typeof onProgress === 'function') onProgress('Đang chấm sửa & nâng cấp câu qua máy chủ...');
                 const response = await fetchWithBackoff(AI_CORRECTION_API_URL, {
                     method: 'POST',
                     headers: { 'Content-Type': 'text/plain;charset=utf-8' },
                     body: JSON.stringify({
                         action: 'correctSpeakingWriting',
-                        mode: 'parallelDualLayer',
+                        mode: 'parallelTripleLayer',
                         enableDoublePass: true,
+                        enableSentenceUpgrade: true,
                         questionId,
                         requestId,
                         prompt,
@@ -2968,26 +3213,27 @@ Return valid JSON only.`;
                     throw new Error(data.message || 'Backend sửa bài trả về lỗi.');
                 }
                 const payloadData = data.data || data;
-                return validateAndNormalizeCorrectionResult(studentText, payloadData, sentences);
+                const normalized = validateAndNormalizeCorrectionResult(studentText, payloadData, sentences);
+                if (payloadData.sentenceUpgrades) {
+                    normalized.sentenceUpgrades = normalizeUpgradeResult(payloadData.sentenceUpgrades, sentences);
+                }
+                return normalized;
             }
 
-            // CHẠY SONG SONG 2 LỚP CHUYÊN SÂU (Tốc độ ~ max(L1, L2) thay vì L1 + L2)
+            // CHẠY SONG SONG 3 LỚP CHUYÊN SÂU: Ngữ pháp + Từ vựng/Soát chéo + Nâng cấp câu
             if (typeof onProgress === 'function') {
-                onProgress('Chạy song song 2 lớp (Ngữ pháp + Từ vựng & Soát chéo)...');
+                onProgress('Chạy song song 3 lớp (Ngữ pháp + Từ vựng + Nâng cấp câu)...');
             }
 
-            let layer1Done = false;
-            let layer2Done = false;
-            const updateParallelProgress = () => {
-                if (typeof onProgress !== 'function') return;
-                if (layer1Done && !layer2Done) {
-                    onProgress('Xong Lớp 1 (Ngữ pháp) · Đang hoàn tất Lớp 2 (Từ vựng & Soát chéo)...');
-                } else if (!layer1Done && layer2Done) {
-                    onProgress('Xong Lớp 2 (Từ vựng & Soát chéo) · Đang hoàn tất Lớp 1 (Ngữ pháp)...');
+            let doneCount = 0;
+            const bumpProgress = (label) => {
+                doneCount++;
+                if (typeof onProgress === 'function') {
+                    onProgress(`Hoàn tất ${label} (${doneCount}/3 lớp)...`);
                 }
             };
 
-            const [layer1Res, layer2Res] = await Promise.all([
+            const [layer1Res, layer2Res, layer3Raw] = await Promise.all([
                 runSingleAuditLayer({
                     layerName: 'Lớp 1',
                     systemPrompt: AI_LAYER1_GRAMMAR_PROMPT,
@@ -2999,8 +3245,7 @@ Return valid JSON only.`;
                         }
                     }
                 }).then(res => {
-                    layer1Done = true;
-                    updateParallelProgress();
+                    bumpProgress('Ngữ pháp');
                     return res;
                 }),
                 runSingleAuditLayer({
@@ -3014,14 +3259,24 @@ Return valid JSON only.`;
                         }
                     }
                 }).then(res => {
-                    layer2Done = true;
-                    updateParallelProgress();
+                    bumpProgress('Từ vựng & Soát chéo');
                     return res;
+                }),
+                runSentenceUpgradeLayer({
+                    prompt,
+                    sentences
+                }).then(res => {
+                    bumpProgress('Nâng cấp câu');
+                    return res;
+                }).catch(err => {
+                    console.warn('Lớp nâng cấp câu gặp lỗi nhẹ (bỏ qua để không ảnh hưởng bài chữa):', err);
+                    return null;
                 })
             ]);
 
-            if (typeof onProgress === 'function') onProgress('Đang hợp nhất & khử trùng lặp kết quả...');
+            if (typeof onProgress === 'function') onProgress('Đang hợp nhất bài chữa & đề xuất nâng cấp...');
             const merged = mergeParallelAuditResults(studentText, sentences, layer1Res, layer2Res);
+            merged.sentenceUpgrades = normalizeUpgradeResult(layer3Raw, sentences);
             merged.verificationMeta.durationMs = Math.round(performance.now() - startedAt);
             return merged;
         }
@@ -3472,6 +3727,169 @@ Return valid JSON only.`;
             }
         }
 
+        // ================== RENDER CHẾ ĐỘ NÂNG CẤP CÂU ==================
+        function highlightUpgradedPhrases(sentence, phrases) {
+            const text = String(sentence || '');
+            if (!Array.isArray(phrases) || phrases.length === 0) {
+                return escapeHtml(text);
+            }
+            const validPhrases = phrases
+                .map(p => String(p || '').trim())
+                .filter(p => p.length >= 2)
+                .sort((a, b) => b.length - a.length);
+
+            if (validPhrases.length === 0) return escapeHtml(text);
+
+            const ranges = [];
+            const lowerText = text.toLowerCase();
+            for (const phrase of validPhrases) {
+                const lowerPhrase = phrase.toLowerCase();
+                let searchFrom = 0;
+                while (searchFrom < lowerText.length) {
+                    const idx = lowerText.indexOf(lowerPhrase, searchFrom);
+                    if (idx === -1) break;
+                    const end = idx + phrase.length;
+                    const overlaps = ranges.some(r => idx < r.end && end > r.start);
+                    if (!overlaps) {
+                        ranges.push({ start: idx, end });
+                        break;
+                    }
+                    searchFrom = idx + 1;
+                }
+            }
+
+            if (ranges.length === 0) return escapeHtml(text);
+            ranges.sort((a, b) => a.start - b.start);
+
+            let html = '';
+            let pos = 0;
+            for (const r of ranges) {
+                if (r.start > pos) {
+                    html += escapeHtml(text.slice(pos, r.start));
+                }
+                html += `<mark class="upgrade-highlight">${escapeHtml(text.slice(r.start, r.end))}</mark>`;
+                pos = r.end;
+            }
+            if (pos < text.length) {
+                html += escapeHtml(text.slice(pos));
+            }
+            return html;
+        }
+
+        function renderSentenceUpgrades(qNum) {
+            const wState = getWritingState(qNum);
+            const data = wState.sentenceUpgrades;
+
+            const tabCount = document.getElementById('upgrade-tab-count');
+            const summaryBanner = document.getElementById('upgrade-summary-banner');
+            const curBandEl = document.getElementById('upgrade-current-band');
+            const targetBandEl = document.getElementById('upgrade-target-band');
+            const diagnosisBox = document.getElementById('upgrade-level-diagnosis-box');
+            const diagnosisEl = document.getElementById('upgrade-level-diagnosis');
+            const feedbackEl = document.getElementById('upgrade-overall-feedback');
+            const cardsList = document.getElementById('upgrade-cards-list');
+            const emptyBox = document.getElementById('upgrade-empty-box');
+
+            const upgrades = (Array.isArray(data?.upgrades) ? data.upgrades : []).slice(0, 2);
+
+            if (tabCount) {
+                if (upgrades.length > 0) {
+                    tabCount.textContent = String(upgrades.length);
+                    tabCount.classList.remove('hidden');
+                } else {
+                    tabCount.classList.add('hidden');
+                }
+            }
+
+            if (!data || upgrades.length === 0) {
+                summaryBanner.classList.add('hidden');
+                cardsList.innerHTML = '';
+                emptyBox.classList.remove('hidden');
+                return;
+            }
+
+            emptyBox.classList.add('hidden');
+            summaryBanner.classList.remove('hidden');
+
+            const curScore = formatVstepHalfScore(data.currentScore || data.estimatedBand, 5.5);
+            const tgtScore = formatVstepHalfScore(data.targetScore || data.targetBand, Math.min(9.0, parseFloat(curScore) + 1.0));
+
+            if (curBandEl) curBandEl.textContent = `~${curScore}/10`;
+            if (targetBandEl) targetBandEl.textContent = `~${tgtScore}/10`;
+            if (diagnosisBox && diagnosisEl) {
+                if (data.levelDiagnosis) {
+                    diagnosisEl.textContent = data.levelDiagnosis;
+                    diagnosisBox.classList.remove('hidden');
+                } else {
+                    diagnosisBox.classList.add('hidden');
+                }
+            }
+            if (feedbackEl) {
+                if (data.overallFeedback) {
+                    feedbackEl.textContent = data.overallFeedback;
+                    feedbackEl.classList.remove('hidden');
+                } else {
+                    feedbackEl.classList.add('hidden');
+                }
+            }
+
+            cardsList.innerHTML = upgrades.map((item, idx) => {
+                const highlightedHtml = highlightUpgradedPhrases(item.upgraded, item.highlights);
+                return `
+                    <article class="rounded-2xl border border-indigo-100 bg-white p-4 sm:p-5 shadow-sm hover:border-indigo-300 transition-all space-y-3">
+                        <div class="flex flex-wrap items-center justify-between gap-2">
+                            <div class="flex items-center gap-2">
+                                <span class="px-2.5 py-1 rounded-lg bg-indigo-600 text-white text-[12px] font-bold tracking-wide">
+                                    Câu chọn lọc #${idx + 1} · ${escapeHtml(item.sentenceId || 'Câu')}
+                                </span>
+                                <span class="px-2.5 py-1 rounded-lg bg-indigo-50 text-indigo-700 border border-indigo-200 text-[12px] font-semibold">
+                                    ${escapeHtml(item.improvementFocus || 'Cải thiện diễn đạt')}
+                                </span>
+                            </div>
+                            <button type="button" onclick="copySingleUpgradedSentence(${idx})" class="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-tc-surfaceMuted hover:bg-indigo-50 text-tc-textSecondary hover:text-indigo-700 text-[12px] font-semibold transition-all" title="Sao chép câu nâng cấp này">
+                                <i class="ph ph-copy text-[14px]"></i>
+                                Chép câu
+                            </button>
+                        </div>
+
+                        <div class="space-y-2.5">
+                            <div class="rounded-xl bg-slate-50 border border-slate-200/80 px-3.5 py-2.5">
+                                <div class="text-[11px] font-bold uppercase tracking-wider text-slate-500 mb-1">Câu gốc của bạn (~${escapeHtml(curScore)}/10)</div>
+                                <p class="editor-selectable text-[15px] leading-relaxed text-slate-700">${escapeHtml(item.original)}</p>
+                            </div>
+
+                            <div class="rounded-xl bg-indigo-50/55 border border-indigo-200/80 px-3.5 py-3">
+                                <div class="text-[11px] font-bold uppercase tracking-wider text-indigo-700 mb-1 flex items-center gap-1">
+                                    <i class="ph-fill ph-sparkle text-[13px]"></i>
+                                    Đề xuất nâng cấp nhẹ (~${escapeHtml(tgtScore)}/10)
+                                </div>
+                                <p class="editor-selectable text-[15.5px] leading-relaxed text-indigo-950 font-medium">${highlightedHtml}</p>
+                            </div>
+                        </div>
+
+                        ${item.reason ? `
+                            <div class="flex items-start gap-2 text-[13.5px] text-tc-textBody leading-relaxed pt-0.5">
+                                <i class="ph-fill ph-lightbulb text-amber-500 text-[17px] shrink-0 mt-0.5"></i>
+                                <span><strong class="text-tc-textPrimary">Lý do chọn & điểm cải thiện:</strong> ${escapeHtml(item.reason)}</span>
+                            </div>
+                        ` : ''}
+                    </article>
+                `;
+            }).join('');
+        }
+
+        function copySingleUpgradedSentence(index) {
+            const wState = getWritingState(activeQNum);
+            const text = wState.sentenceUpgrades?.upgrades?.[index]?.upgraded || '';
+            copyTextFallback(text, 'Đã sao chép câu nâng cấp vào bộ nhớ tạm!');
+        }
+
+        function copyUpgradedFullText() {
+            const wState = getWritingState(activeQNum);
+            const text = wState.sentenceUpgrades?.upgradedFullText || '';
+            copyTextFallback(text, 'Đã sao chép toàn bài phiên bản nâng cấp!');
+        }
+
         function renderCorrectionResult(qNum) {
             const wState = getWritingState(qNum);
             const subtitleEl = document.getElementById('writing-panel-subtitle');
@@ -3495,6 +3913,7 @@ Return valid JSON only.`;
 
             const origText = wState.originalText || '';
             const corrections = Array.isArray(wState.corrections) ? wState.corrections : [];
+            const upgradeCount = Array.isArray(wState.sentenceUpgrades?.upgrades) ? wState.sentenceUpgrades.upgrades.length : 0;
             const errorItems = [];
             const suggestionItems = [];
             const teacherItems = [];
@@ -3520,12 +3939,13 @@ Return valid JSON only.`;
             }
 
             if (subtitleEl) {
-                if (corrections.length === 0) {
+                if (corrections.length === 0 && upgradeCount === 0) {
                     subtitleEl.textContent = 'Kết quả chữa bài · Không phát hiện lỗi sai';
                 } else {
                     const parts = [];
                     parts.push(`${errorItems.length} lỗi AI sửa`);
-                    if (suggestionItems.length > 0) parts.push(`${suggestionItems.length} gợi ý diễn đạt`);
+                    if (suggestionItems.length > 0) parts.push(`${suggestionItems.length} gợi ý nhỏ`);
+                    if (upgradeCount > 0) parts.push(`${upgradeCount} câu nâng cấp`);
                     if (teacherItems.length > 0) parts.push(`${teacherItems.length} giáo viên sửa`);
                     subtitleEl.textContent = `Kết quả chữa bài · ${parts.join(' · ')}`;
                 }
@@ -3630,7 +4050,10 @@ Return valid JSON only.`;
             // 2. Render Bài hoàn chỉnh
             updateCleanTextDisplay(qNum);
 
-            // 3. Render 3 nhóm nút bên dưới khung bài làm (Lỗi AI, Gợi ý AI, Giáo viên sửa)
+            // 3. Render Tab Nâng cấp câu
+            renderSentenceUpgrades(qNum);
+
+            // 4. Render 3 nhóm nút bên dưới khung bài làm (Lỗi AI, Gợi ý AI, Giáo viên sửa)
             pillsList.innerHTML = '';
             suggestionPillsList.innerHTML = '';
             if (teacherPillsList) teacherPillsList.innerHTML = '';
@@ -3732,42 +4155,66 @@ Return valid JSON only.`;
 
             const btnDiff = document.getElementById('btn-view-diff');
             const btnClean = document.getElementById('btn-view-clean');
+            const btnUpgrade = document.getElementById('btn-view-upgrade');
+            const upgradeTabCount = document.getElementById('upgrade-tab-count');
+
             const diffContent = document.getElementById('correction-diff-content');
             const cleanContent = document.getElementById('correction-clean-content');
+            const upgradeContent = document.getElementById('correction-upgrade-content');
             const legendBar = document.getElementById('correction-legend-bar');
             const cleanToolbar = document.getElementById('clean-toolbar-bar');
             const explorerSection = document.getElementById('correction-explorer-section');
             const teacherToolbar = document.getElementById('teacher-suggest-toolbar');
 
-            const activeBtn = 'px-5 py-2.5 rounded-xl text-[14.5px] font-bold bg-tc-primary text-white shadow-btn-primary transition-all';
-            const inactiveBtn = 'px-5 py-2.5 rounded-xl text-[14.5px] font-bold bg-tc-surfaceMuted text-tc-textBody hover:text-tc-primaryDark hover:bg-tc-orangePale transition-all';
+            const activeOrangeBtn = 'px-4 sm:px-5 py-2.5 rounded-xl text-[14px] sm:text-[14.5px] font-bold bg-tc-primary text-white shadow-btn-primary transition-all';
+            const inactiveBtn = 'px-4 sm:px-5 py-2.5 rounded-xl text-[14px] sm:text-[14.5px] font-bold bg-tc-surfaceMuted text-tc-textBody hover:text-tc-primaryDark hover:bg-tc-orangePale transition-all';
+            const activeUpgradeBtn = 'inline-flex items-center gap-1.5 px-4 sm:px-5 py-2.5 rounded-xl text-[14px] sm:text-[14.5px] font-bold bg-indigo-600 text-white shadow-btn-indigo transition-all';
+            const inactiveUpgradeBtn = 'inline-flex items-center gap-1.5 px-4 sm:px-5 py-2.5 rounded-xl text-[14px] sm:text-[14.5px] font-bold bg-indigo-50 text-indigo-700 border border-indigo-200 hover:bg-indigo-100 transition-all';
+
+            btnDiff.className = viewType === 'diff' ? activeOrangeBtn : inactiveBtn;
+            btnClean.className = viewType === 'clean' ? activeOrangeBtn : inactiveBtn;
+            if (btnUpgrade) {
+                btnUpgrade.className = viewType === 'upgrade' ? activeUpgradeBtn : inactiveUpgradeBtn;
+            }
+            if (upgradeTabCount) {
+                if (viewType === 'upgrade') {
+                    upgradeTabCount.classList.remove('bg-indigo-600', 'text-white');
+                    upgradeTabCount.classList.add('bg-white/25', 'text-white');
+                } else {
+                    upgradeTabCount.classList.remove('bg-white/25');
+                    upgradeTabCount.classList.add('bg-indigo-600', 'text-white');
+                }
+            }
+
+            // Ẩn tất cả các panel trước
+            diffContent.classList.add('hidden');
+            cleanContent.classList.add('hidden');
+            upgradeContent.classList.add('hidden');
+            upgradeContent.classList.remove('flex');
+            legendBar.classList.add('hidden');
+            cleanToolbar.classList.add('hidden');
+            cleanToolbar.classList.remove('flex');
+            if (explorerSection) explorerSection.classList.add('hidden');
+            if (teacherToolbar) {
+                teacherToolbar.classList.add('hidden');
+                teacherToolbar.classList.remove('flex');
+            }
 
             if (viewType === 'diff') {
-                btnDiff.className = activeBtn;
-                btnClean.className = inactiveBtn;
                 diffContent.classList.remove('hidden');
-                cleanContent.classList.add('hidden');
                 legendBar.classList.remove('hidden');
-                cleanToolbar.classList.add('hidden');
-                cleanToolbar.classList.remove('flex');
                 if (explorerSection) explorerSection.classList.remove('hidden');
                 if (teacherToolbar && isReviewMode) {
                     teacherToolbar.classList.remove('hidden');
                     teacherToolbar.classList.add('flex');
                 }
-            } else {
-                btnClean.className = activeBtn;
-                btnDiff.className = inactiveBtn;
-                diffContent.classList.add('hidden');
+            } else if (viewType === 'clean') {
                 cleanContent.classList.remove('hidden');
-                legendBar.classList.add('hidden');
                 cleanToolbar.classList.remove('hidden');
                 cleanToolbar.classList.add('flex');
-                if (explorerSection) explorerSection.classList.add('hidden');
-                if (teacherToolbar) {
-                    teacherToolbar.classList.add('hidden');
-                    teacherToolbar.classList.remove('flex');
-                }
+            } else if (viewType === 'upgrade') {
+                upgradeContent.classList.remove('hidden');
+                upgradeContent.classList.add('flex');
             }
         }
 
@@ -3862,22 +4309,7 @@ Return valid JSON only.`;
             const text = mode === 'errorsOnly'
                 ? buildErrorsOnlyTextFromState(wState)
                 : (wState.correctedText || '');
-            if (!text) return;
-
-            const tempArea = document.createElement('textarea');
-            tempArea.value = text;
-            tempArea.style.position = 'fixed';
-            tempArea.style.left = '-9999px';
-            document.body.appendChild(tempArea);
-            tempArea.select();
-            try {
-                document.execCommand('copy');
-                showToast('Đã sao chép bài nói hoàn chỉnh vào bộ nhớ tạm!', 'success');
-            } catch (e) {
-                showToast('Không thể sao chép tự động. Bạn có thể bôi đen và nhấn Ctrl+C.', 'warning');
-            } finally {
-                document.body.removeChild(tempArea);
-            }
+            copyTextFallback(text, 'Đã sao chép bài nói hoàn chỉnh vào bộ nhớ tạm!');
         }
 
         // ================== CÂU HỎI & GHI CHÚ ==================
@@ -3970,7 +4402,7 @@ Return valid JSON only.`;
             } else if (isBatchSubmitting) {
                 btn.disabled = true;
                 btn.className = 'inline-flex items-center justify-center gap-2 px-6 py-2.5 rounded-2xl bg-tc-primary text-white font-bold text-[14.5px] uppercase tracking-wide shadow-btn-primary opacity-80 cursor-not-allowed whitespace-nowrap';
-                btn.innerHTML = '<span class="spinner"></span><span>ĐANG SỬA BÀI...</span>';
+                btn.innerHTML = '<span class="spinner"></span><span>ĐANG SỬA & NÂNG CẤP...</span>';
             } else if (isSendingEmail) {
                 btn.disabled = true;
                 btn.className = 'inline-flex items-center justify-center gap-2 px-6 py-2.5 rounded-2xl bg-tc-primary text-white font-bold text-[14.5px] uppercase tracking-wide shadow-btn-primary opacity-80 cursor-not-allowed whitespace-nowrap';
